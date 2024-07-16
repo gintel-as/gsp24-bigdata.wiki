@@ -4,7 +4,8 @@
 
 System Architecture Diagram:
 
-<img id="light-mode-image" src="https://github.com/user-attachments/assets/e9824b33-149b-4dd1-89d6-ca7dbf5114ab" alt="Light Mode Image" style="display: none;">
+<img id="light-mode-image" src="https://github.com/user-attachments/assets/e9824b33-149b-4dd1-89d6-ca7dbf5114ab" alt="Light Mode Image" className="light-mode-image" style="display: none;">
+<img id="light-mode-image" src="https://github.com/user-attachments/assets/e9824b33-149b-4dd1-89d6-ca7dbf5114ab" alt="Light Mode Image" className="dark-mode-image" style="display: none;">
 
 
 The project is divided into 2 parts, the ELK stack and the Web App.
