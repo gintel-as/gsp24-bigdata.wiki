@@ -31,7 +31,7 @@ input {
 }
 ```
 
-## Filter
+### Filter
 
 The filter is the logic performed on the data to correctly label the fields and the data types contained. Most commonly on more complex logs where the fields should be extracted grok, a regex pattern matcher is used. If the logs are just to be stored no filter is necessary. Below is an example filter for the adapter log.
 
@@ -60,7 +60,7 @@ In the example above, a grok filter is used to match each message in the ingeste
 
 The timestamp used in kibana by default is called @timestamp which is the time at which the data is ingested. Applying the date filter lets you parse a field to the date format and match the timezone. This means that when viewing the data the parsed time can be used as the timestamp. The mutate convert field is used to change fields before they are imported into the system. Its common to remove certain fields such as the message or version. These are usually quite large and contain useless information.
 
-## Output
+### Output
 
 The output looks largely the same. Below is a common example.
 
@@ -75,4 +75,39 @@ output {
   }
 }
 ```
-Index represents the index you want to output to. Note its possible to add fields such as date to this if there should be a new index for each day. The host, user, password and cacert are used to authorize.
+Index represents the index you want to output to. Note its possible to add fields such as date to this if there should be a new index for each day. The host, user, password and cacert are used to authorize. Note the index can **NOT** contain capital letters.
+
+## Adding the pipelines to the elk stack
+
+After the pipeline has been created typically in a `logstash_pipelines` folder, it needs have the path of the pipeline translated in the dockerfile so the system can find it. In the `docker-compose.yml` file it needs to be added under volumes.
+
+### docker-compose.yml
+```
+  logstash01:
+    volumes:
+      - ./elk/logstash_pipelines/example_1_pipeline.conf:/usr/share/logstash/config/example_1_pipeline.conf:ro
+      - ./elk/logstash_pipelines/example_2_pipeline.conf:/usr/share/logstash/config/example_2_pipeline.conf:ro
+
+```
+
+After this step grab the system url found after the colon, and add it to the pipelines.yml and the logstash.conf depicted respectively below
+
+### pipelines.yml
+
+```
+- pipeline.id: example-one-pipeline
+  path.config: "/usr/share/logstash/config/example_1_pipeline.conf"
+
+- pipeline.id: example-two-pipeline
+  path.config: "/usr/share/logstash/config/example_2_pipeline.conf"
+```
+
+### logstash.conf
+
+```
+input {
+  pipeline {
+    address => ["example-one-pipeline", "example-two-pipeline"]
+  }
+}
+```
