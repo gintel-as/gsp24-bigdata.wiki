@@ -1,2 +1,2 @@
-  - [Kibana Guide](./Usage/Kibana-Guide)
+  - [Kibana Guide](Kibana-Guide)
   - [Webb App Guide](./Usage/Web-App-Guide)
