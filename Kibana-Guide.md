@@ -1,6 +1,6 @@
 
 # Introduction
-Kibana is a powerful visualization and exploration tool used to analyze log data stored in Elasticsearch.
+Kibana is a powerful visualization and exploration tool used to analyze log data stored in Elasticsearch. This is a simple get started guide.
 
 ## Accessing Kibana
 1. **Open Kibana**: Visit your Kibana instance (default: [http://localhost:5601](http://localhost:5601])).
