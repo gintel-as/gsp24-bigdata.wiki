@@ -1,6 +1,5 @@
 # Project Structure
 
-# Project Structure
 System Architecture Diagram:
 
 <img src="https://github.com/user-attachments/assets/e9824b33-149b-4dd1-89d6-ca7dbf5114ab" alt="Light Mode Image">
