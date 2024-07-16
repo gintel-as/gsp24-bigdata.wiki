@@ -1,5 +1,5 @@
 # Project Structure
-Data flow diagram:
+System Architecture Diagram:
 
 ![dfd](https://github.com/user-attachments/assets/c106d2e7-1526-4c8a-b967-1ecf382568c1)
 
