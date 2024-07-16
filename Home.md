@@ -19,5 +19,8 @@ This lead to a increased shift towards creating a system that could parse calls 
   - [NodeJS Code](./Screenshots-and-Code-Snippets/NodeJS-Code)
   - [Angular Code](./Screenshots-and-Code-Snippets/Angular-Code)
   - [Kibana Dashboards](./Screenshots-and-Code-Snippets/Kibana-Dashboards)
+- [Usage](./Usage)
+  - [Kibana Guide](./Usage/Kibana-Guide)
+  - [Web App Guide](./Usage/Web-App-Guide)
 - [Project Recap and Future Steps](./Project-Recap-and-Future-Steps)
 - [Appendices](./Appendices)
