@@ -1,15 +1,18 @@
 
 # Introduction
-This guide provides a quick start to Kibana, a robust visualization and exploration tool designed for analyzing log data stored in Elasticsearch.
+This guide provides a quick start to Kibana, a robust visualization and exploration tool designed for analyzing log data stored in Elasticsearch. This guide does not cover how to ingest data into Elasticseach.
 
 ## Accessing Kibana
 1. **Open Kibana**: Visit your Kibana instance (default: [http://localhost:5601](http://localhost:5601])).
 2. **Login**: Enter your credentials to log in to Kibana (default: `elastic/changeme`).
 
-## Viewing Indexes
-1. **Go to the Management tab**.
-2. **Navigate to Index Management**.
-3. **Verify that an Index has been created**:  
+## Indexes
+Indexes in Elasticsearch and Kibana are similar to tables in a relational database. They store and organize your data, allowing you to perform searches, aggregations, and visualizations efficiently. Each index is identified by a unique name and can contain multiple documents (similar to rows in a table), with each document being a JSON object. Each Logstash pipeline creates its own index when ingesting data.
+
+You can view your indexes under
+
+
+
    ![Index Created](https://github.com/user-attachments/assets/8caecc7e-e1f1-49fe-b653-70169d8e35b2)
 
 ## Creating a Data View
