@@ -17,5 +17,8 @@
   - [NodeJS Code](./NodeJS-Code)
   - [Angular Code](./Angular-Code)
   - [Kibana Dashboards](./Kibana-Dashboards)
+- [Usage](./Usage)
+  - [Kibana Guide](./Usage/Kibana-Guide)
+  - [Web App Guide](./Usage/Web-App-Guide)
 - [Project Recap and Future Steps](./Project-Recap-and-Future-Steps)
 - [Appendices](./Appendices)
