@@ -1,3 +1,4 @@
+
 # Elastic Stack
 
 ## Overview
@@ -7,74 +8,227 @@ The Elastic Stack, also known as ELK Stack, consists of Elasticsearch, Logstash,
 Elasticsearch is a distributed, RESTful search and analytics engine.
 
 ### Key Configuration Snippets
-Below is an example of the configuration for setting up an Elasticsearch node.
+
+
+<details>
+<summary>Below is an example of the configuration for setting up an Elasticsearch node within the Docker Compose setup.</summary>
 
 ```yaml
-# Elasticsearch configuration example
-cluster.name: "my-cluster"
-node.name: "node-1"
-path.data: /var/lib/elasticsearch
-path.logs: /var/log/elasticsearch
-network.host: 0.0.0.0
-discovery.seed_hosts: ["host1", "host2"]
-cluster.initial_master_nodes: ["node-1", "node-2"]
-```
 
-- `cluster.name`: The name of your cluster.
-- `node.name`: The name of the node.
-- `path.data`: The path where your data is stored.
-- `path.logs`: The path where your logs are stored.
-- `network.host`: The network address to bind to.
-- `discovery.seed_hosts`: The initial list of hosts to contact for cluster formation.
-- `cluster.initial_master_nodes`: The initial set of master-eligible nodes.
+version: "3.8"
 
-## Logstash
-Logstash is a data processing pipeline that ingests, transforms, and sends data to Elasticsearch.
+volumes:
+  certs:
+    driver: local
+  esdata01:
+    driver: local
+  kibanadata:
+    driver: local
+  logstashdata01:
+    driver: local
 
-### Example Pipeline Configurations
-Below is an example configuration for a Logstash pipeline that reads logs, processes them, and sends them to Elasticsearch.
+networks:
+  default:
+    name: elastic2
+    external: false
 
-```plaintext
-input {
-  file {
-    path => "/path/to/logs/*.log"
-    start_position => "beginning"
-  }
-}
+services:
+  setup:
+    image: docker.elastic.co/elasticsearch/elasticsearch:${STACK_VERSION}
+    volumes:
+      - certs:/usr/share/elasticsearch/config/certs
+    user: "0"
+    command: >
+      bash -c '
+        if [ x${ELASTIC_PASSWORD} == x ]; then
+          echo "Set the ELASTIC_PASSWORD environment variable in the .env file";
+          exit 1;
+        elif [ x${KIBANA_PASSWORD} == x ]; then
+          echo "Set the KIBANA_PASSWORD environment variable in the .env file";
+          exit 1;
+        fi;
+        if [ ! -f config/certs/ca.zip ]; then
+          echo "Creating CA";
+          bin/elasticsearch-certutil ca --silent --pem -out config/certs/ca.zip;
+          unzip config/certs/ca.zip -d config/certs;
+        fi;
+        if [ ! -f config/certs/certs.zip ]; then
+          echo "Creating certs";
+          echo -ne \
+          "instances:\n"\
+          "  - name: es01\n"\
+          "    dns:\n"\
+          "      - es01\n"\
+          "      - localhost\n"\
+          "    ip:\n"\
+          "      - 127.0.0.1\n"\
+          "  - name: kibana\n"\
+          "    dns:\n"\
+          "      - kibana\n"\
+          "      - localhost\n"\
+          "    ip:\n"\
+          "      - 127.0.0.1\n"\
+          > config/certs/instances.yml;
+          bin/elasticsearch-certutil cert --silent --pem -out config/certs/certs.zip --in config/certs/instances.yml --ca-cert config/certs/ca/ca.crt --ca-key config/certs/ca/ca.key;
+          unzip config/certs/certs.zip -d config/certs;
+        fi;
+        echo "Setting file permissions"
+        chown -R root:root config/certs;
+        find . -type d -exec chmod 750 \{\} \;;
+        find . -type f -exec chmod 640 \{\} \;;
+        echo "Waiting for Elasticsearch availability";
+        until curl -s --cacert config/certs/ca/ca.crt https://es01:9200 | grep -q "missing authentication credentials"; do sleep 30; done;
+        echo "Setting kibana_system password";
+        until curl -s -X POST --cacert config/certs/ca/ca.crt -u "elastic:${ELASTIC_PASSWORD}" -H "Content-Type: application/json" https://es01:9200/_security/user/kibana_system/_password -d "{\"password\":\"${KIBANA_PASSWORD}\"}" | grep -q "^{}"; do sleep 10; done;
+        echo "All done!";
+      '
+    healthcheck:
+      test: ["CMD-SHELL", "[ -f config/certs/es01/es01.crt ]"]
+      interval: 1s
+      timeout: 5s
+      retries: 120
 
-filter {
-  grok {
-    match => { "message" => "%{COMMONAPACHELOG}" }
-  }
-  date {
-    match => [ "timestamp" , "dd/MMM/yyyy:HH:mm:ss Z" ]
-    remove_field => [ "timestamp" ]
-  }
-}
+  es01:
+    depends_on:
+      setup:
+        condition: service_healthy
+    image: docker.elastic.co/elasticsearch/elasticsearch:${STACK_VERSION}
+    labels:
+      co.elastic.logs/module: elasticsearch
+    volumes:
+      - certs:/usr/share/elasticsearch/config/certs
+      - esdata01:/usr/share/elasticsearch/data
+    ports:
+      - ${ES_PORT}:9200
+    environment:
+      - node.name=es01
+      - cluster.name=${CLUSTER_NAME}
+      - discovery.type=single-node
+      - ELASTIC_PASSWORD=${ELASTIC_PASSWORD}
+      - bootstrap.memory_lock=true
+      - xpack.security.enabled=true
+      - xpack.security.http.ssl.enabled=true
+      - xpack.security.http.ssl.key=certs/es01/es01.key
+      - xpack.security.http.ssl.certificate=certs/es01/es01.crt
+      - xpack.security.http.ssl.certificate_authorities=certs/ca/ca.crt
+      - xpack.security.transport.ssl.enabled=true
+      - xpack.security.transport.ssl.key=certs/es01/es01.key
+      - xpack.security.transport.ssl.certificate=certs/es01/es01.crt
+      - xpack.security.transport.ssl.certificate_authorities=certs/ca/ca.crt
+      - xpack.security.transport.ssl.verification_mode=certificate
+      - xpack.license.self_generated.type=${LICENSE}
+    mem_limit: ${ES_MEM_LIMIT}
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "curl -s --cacert config/certs/ca/ca.crt https://localhost:9200 | grep -q 'missing authentication credentials'",
+        ]
+      interval: 10s
+      timeout: 10s
+      retries: 120
 
-output {
-  elasticsearch {
-    hosts => ["localhost:9200"]
-    index => "logstash-%{+YYYY.MM.dd}"
-  }
-  stdout { codec => rubydebug }
-}
-```
+  kibana:
+    depends_on:
+      es01:
+        condition: service_healthy
+    image: docker.elastic.co/kibana/kibana:${STACK_VERSION}
+    labels:
+      co.elastic.logs/module: kibana
+    volumes:
+      - certs:/usr/share/kibana/config/certs
+      - kibanadata:/usr/share/kibana/data
+    ports:
+      - ${KIBANA_PORT}:5601
+    environment:
+      - SERVERNAME=kibana
+      - ELASTICSEARCH_HOSTS=https://es01:9200
+      - ELASTICSEARCH_USERNAME=kibana_system
+      - ELASTICSEARCH_PASSWORD=${KIBANA_PASSWORD}
+      - ELASTICSEARCH_SSL_CERTIFICATEAUTHORITIES=config/certs/ca/ca.crt
+      - XPACK_SECURITY_ENCRYPTIONKEY=${ENCRYPTION_KEY}
+      - XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY=${ENCRYPTION_KEY}
+      - XPACK_REPORTING_ENCRYPTIONKEY=${ENCRYPTION_KEY}
+    mem_limit: ${KB_MEM_LIMIT}
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "curl -s -I http://localhost:5601 | grep -q 'HTTP/1.1 302 Found'",
+        ]
+      interval: 10s
+      timeout: 10s
+      retries: 120
 
-- `input`: Defines the input source, in this case, log files.
-- `filter`: Defines the processing stages. Here, `grok` is used to parse logs, and `date` is used to set the event timestamp.
-- `output`: Defines where the processed data is sent. Here, it is sent to Elasticsearch and also printed to the stdout.
+  logstash01:
+    depends_on:
+      es01:
+        condition: service_healthy
+      kibana:
+        condition: service_healthy
+    image: docker.elastic.co/logstash/logstash:${STACK_VERSION}
+    labels:
+      co.elastic.logs/module: logstash
+    user: root
+    volumes:
+      - certs:/usr/share/logstash/certs
+      - logstashdata01:/usr/share/logstash/data
+      - ./elk/logstash_ingest_data/:/usr/share/logstash/ingest_data/
+      - ./elk/pipelines.yml:/usr/share/logstash/config/pipelines.yml:ro 
+      - ./elk/logstash_pipelines/api_logs_pipeline.conf:/usr/share/logstash/config/api_logs_pipeline.conf:ro
+      - ./elk/logstash_pipelines/server_logs_pipeline.conf:/usr/share/logstash/config/server_logs_pipeline.conf:ro
+      - ./elk/logstash_pipelines/access_logs_pipeline.conf:/usr/share/logstash/config/access_logs_pipeline.conf:ro
+      - ./elk/logstash_pipelines/cdr_logs_pipeline.conf:/usr/share/logstash/config/cdr_logs_pipeline.conf:ro
+      - ./elk/logstash_pipelines/at_logs_pipeline.conf:/usr/share/logstash/config/at_logs_pipeline.conf:ro
+      - ./elk/logstash_pipelines/adapter_logs_pipeline.conf:/usr/share/logstash/config/adapter_logs_pipeline.conf:ro
+      - ./elk/logstash_pipelines/sip_logs_pipeline.conf:/usr/share/logstash/config/sip_logs_pipeline.conf:ro
+      - ./elk/logstash_pipelines/edr_logs_pipeline.conf:/usr/share/logstash/config/edr_logs_pipeline.conf:ro
+      - ./elk/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:ro
+    environment:
+      - xpack.monitoring.enabled=false
+      - ELASTIC_USER=elastic
+      - ELASTIC_PASSWORD=${ELASTIC_PASSWORD}
+      - ELASTIC_HOSTS=https://es01:9200
 
-## Kibana
-Kibana is a data visualization and exploration tool used for log and time-series analytics.
+  angular-app:
+    depends_on:
+      es01:
+        condition: service_healthy
+    build:
+      context: ./webapp/frontend
+      dockerfile: Dockerfile
+    ports:
+      - "4200:4200"
+    volumes:
+      - ./webapp/frontend:/usr/src/app
+      - /usr/src/app/node_modules
 
-### Integration Description
-Kibana is integrated with Elasticsearch to provide a powerful interface for visualizing data and logs. It uses Elasticsearch as the backend to fetch data for visualizations and dashboards.
+  node-server:
+    depends_on:
+      es01:
+        condition: service_healthy  
+    build:
+      context: ./webapp/backend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./webapp/backend:/usr/src/app
+      - /usr/src/app/node_modules
+      - certs:/usr/src/app/certs
+    environment:
+      - ELASTIC_PASSWORD=${ELASTIC_PASSWORD}
+      - CHOKIDAR_USEPOLLING=true
+ ```
 
-### Sample Dashboard
-Below is a sample dashboard from Kibana showing various visualizations based on the log data.
+</details>
 
-![Kibana Dashboard](url_to_kibana_dashboard_image)
+
+
 
 ## How to Use This Setup
 1. **Start Elasticsearch**: Ensure Elasticsearch is running and properly configured.
