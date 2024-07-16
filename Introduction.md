@@ -16,8 +16,8 @@ The ELK stack consists of Logstash, Elasticsearch, and Kibana.
 
 
  ### Web App
- (Because we wanted more flexibility in the way we visualize the log data, we decided to work on an Angular web application that is connected to our Elasticsearch engine through a NodeJS server.)
- The web app has 3 pages:
+ The web app is an Angular web application that is connected to the Elasticsearch engine through a NodeJS server.
+ It has 3 pages:
  - **Kibana**: A page to demonstrate a way of accessing Kibana via a the web app. Not really in use. Would recommend just visiting Kibana directly.
  - **Logs**: This page allows users to search for a session ID and view, as well as filter, all log entries across different log types that include the specified session ID.
  - **Call List**: This page generates a list of calls and their corresponding session tree.
