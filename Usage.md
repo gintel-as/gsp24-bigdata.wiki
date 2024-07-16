@@ -1,1 +1,1 @@
-(./Usage/Kibana-Guide)
+  - [Kibana Guide](./Usage/Kibana-Guide)
