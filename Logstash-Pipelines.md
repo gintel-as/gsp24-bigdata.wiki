@@ -90,7 +90,7 @@ After the pipeline has been created typically in a `logstash_pipelines` folder, 
 
 ```
 
-After this step grab the system url found after the colon, and add it to the pipelines.yml and the logstash.conf depicted respectively below
+After this step grab the system url found after the colon, and add it to the `pipelines.yml` and the `logstash.conf` depicted respectively below
 
 ### pipelines.yml
 
