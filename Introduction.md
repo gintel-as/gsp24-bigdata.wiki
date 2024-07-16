@@ -1,7 +1,7 @@
 # Project Structure
 System Architecture Diagram:
 
-![dfd drawio (1) drawio (2)](https://github.com/user-attachments/assets/06b512b7-2b4a-4675-9b01-f6e108860f79)
+![dfd](https://github.com/user-attachments/assets/a3ad8557-7292-48b8-98e1-c082cb6cefd5)
 
 The project is divided into 2 parts, the ELK stack and the Web App.
 
