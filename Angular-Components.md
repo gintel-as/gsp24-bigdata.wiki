@@ -44,6 +44,8 @@ The Search Input component is responsible for the search bar on the log merge pa
 
 ## Searchbar
 
+Searchbar is the component that links all the filters together. It collects queries from all the filter and search containers and edits the data visualization from that. 
+
 ## Session Tree
 The Session Tree component takes three inputs: a list of calls, a list of sessions, and a specific call to build the tree from. The lists of calls and sessions are used to determine when to rebuild the trees. These inputs are utilized to construct a tree that can be visualized in the calls list component.
 
