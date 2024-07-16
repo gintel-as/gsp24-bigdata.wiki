@@ -3,7 +3,7 @@
 Kibana is a powerful visualization and exploration tool used to analyze log data stored in Elasticsearch.
 
 ## Accessing Kibana
-1. **Open Kibana**: Go to your Kibana instance (default: [http://localhost:5601](http://localhost:5601])
+1. **Open Kibana**: Go to your Kibana instance (default: [http://localhost:5601](http://localhost:5601])).
 2. **Login**: Enter your credentials to log in to Kibana (default: `elastic/changeme`).
 
 ## Viewing Indexes
