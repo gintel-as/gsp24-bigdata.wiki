@@ -306,41 +306,57 @@ function extractServedUser(logMessage) {
 Function to create the call index to push the calls to the elastic stack
 
 ```js
-// Utility function to check if an index exists in Elasticsearch and create it if it doesn't
-async function checkAndCreateIndex(indexName) {
+// Utility function to create an index in Elasticsearch and ingest callsList into the index
+async function createIndexAndIngest(indexName, callsList) {
   try {
-    const { body: indexExists } = await client.indices.exists({ index: indexName });
+    const indexExists = await client.indices.exists({ index: indexName });
 
     if (indexExists) {
-      console.log(`Index "${indexName}" already exists.`);
+      const errorMessage = `Index "${indexName}" already exists.`;
+      console.error(errorMessage);
+      throw new Error(errorMessage);
     } else {
       await client.indices.create({
         index: indexName,
         body: {
           settings: {
             number_of_shards: 1,
-            number_of_replicas: 1
+            number_of_replicas: 1,
           },
           mappings: {
             properties: {
-              sessionIDs: {
-                type: 'nested',
-                properties: {
-                  id: { type: 'keyword' },
-                  parents: { type: 'keyword' },
-                  children: { type: 'keyword' },
-                  timestamp: { type: 'date' },
-                  serviceKey: { type: 'keyword' },
-                  success: { type: 'boolean' }
-                }
-              }
-            }
-          }
+              sessionIDs: { type: "keyword" },  // Array of strings
+              earliestTime: { type: "date" },
+              latestTime: { type: "date" },
+              serviceKey: { type: "keyword" },
+            },
+          },
+        },
+      });
+      console.log(`Index "${indexName}" created successfully.`);
+    }
+
+    // Ingest documents into the index
+    const bulkBody = [];
+    callsList.forEach(call => {
+      bulkBody.push({
+        index: {
+          _index: indexName,
+          _id: call.id
         }
       });
+      bulkBody.push(call);
+    });
+
+    const result = await client.bulk({ body: bulkBody });
+    if (result.errors) {
+      console.error('Errors occurred while ingesting documents:', bulkResponse.items);
+    } else {
+      console.log(`Successfully ingested ${callsList.length} documents into index "${indexName}".`);
     }
+
   } catch (error) {
-    console.error(`Error checking or creating index "${indexName}":`, error);
+    console.error(`Error creating index "${indexName}" and ingesting documents:`, error);
   }
 }
 ```
