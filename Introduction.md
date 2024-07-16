@@ -1,13 +1,10 @@
 # Project Structure
 
-<!-- Link to the custom CSS file -->
-<link rel="stylesheet" type="text/css" href="https://github.com/gintel-as/gsp24-bigdata/blob/darkmode/styles.css">
-
 # Project Structure
 System Architecture Diagram:
 
-<img id="light-mode-image" src="https://github.com/user-attachments/assets/e9824b33-149b-4dd1-89d6-ca7dbf5114ab" alt="Light Mode Image" class="light-mode-image" style="display: none;">
-<img id="dark-mode-image" src="https://github.com/user-attachments/assets/a3ad8557-7292-48b8-98e1-c082cb6cefd5" alt="Dark Mode Image" class="dark-mode-image" style="display: none;">
+<img src="https://github.com/user-attachments/assets/e9824b33-149b-4dd1-89d6-ca7dbf5114ab" alt="Light Mode Image">
+
 
 
 The project is divided into 2 parts, the ELK stack and the Web App.
