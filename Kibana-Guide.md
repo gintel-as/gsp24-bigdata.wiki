@@ -9,11 +9,9 @@ This guide provides a quick start to Kibana, a robust visualization and explorat
 ## Indexes
 Indexes in Elasticsearch and Kibana are similar to tables in a relational database. They store and organize your data, allowing you to perform searches, aggregations, and visualizations efficiently. Each index is identified by a unique name and can contain multiple documents (similar to rows in a table), with each document being a JSON object. Each Logstash pipeline creates its own index when ingesting data.
 
-You can view your indexes under
+You can view your indexes in the Management/Index-Management tab:
 
-
-
-   ![Index Created](https://github.com/user-attachments/assets/8caecc7e-e1f1-49fe-b653-70169d8e35b2)
+![Index Created](https://github.com/user-attachments/assets/8caecc7e-e1f1-49fe-b653-70169d8e35b2)
 
 ## Creating a Data View
 1. **Navigate to Data Views** in the Management/Kibana tab.
