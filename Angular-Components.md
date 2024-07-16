@@ -44,7 +44,21 @@ The Search Input component is responsible for the search bar on the log merge pa
 
 ## Searchbar
 
-Searchbar is the component that links all the filters together. It collects queries from all the filter and search containers and edits the data visualization from that. 
+The Searchbar component integrates all the filters and search functionalities, collecting queries from various components to refine data visualization accordingly.
+
+### Key Features:
+
+- **Search Input**: Collects search queries from the `search-input` component.
+- **Log Level Filters**: Gathers selected log levels from the `log-level-filters` component.
+- **Source Filters**: Determines whether a log type will be displayed based on boolean values from the `source-filters` component.
+- **Log Message Filtering**: Includes logic to remove unnecessary log messages from the adaptor and CSTA logs. This logic might be better suited in a separate component.
+- **CDR/EDR Fields**: Collects selected EDR and CDR fields from the `cdr-dropdown` component.
+- **Additional Queries**: Contains logic for additional search queries, which might also be better placed in a separate component.
+
+### Considerations:
+
+- The component's logic for filtering log messages and handling additional queries could be moved to dedicated components for better modularity and maintainability.
+
 
 ## Session Tree
 The Session Tree component takes three inputs: a list of calls, a list of sessions, and a specific call to build the tree from. The lists of calls and sessions are used to determine when to rebuild the trees. These inputs are utilized to construct a tree that can be visualized in the calls list component.
