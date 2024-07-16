@@ -21,10 +21,16 @@ Data Views allows Kibana to understand how to interpret your data, particularly 
 3. **Select a parsed timestamp as the Timestamp field**.
 4. **Save the Data View to Kibana**.
 
-## Viewing Data
-1. **Navigate to Discover** under the Analytics tab.
-2. **Search, filter, and analyze your logs**.
+## Analytics
 
-## Creating Visualizations
+Analytics in Kibana allows you to explore, search, and analyze your data in an interactive and intuitive way. Use the Discover feature to delve into your logs, applying various filters and queries to uncover insights.
+
+1. **Navigate to Discover** under the Analytics tab.
+2. **Search, filter, and analyze your logs** using the available tools and options.
+
+## Dashboards
+
+Dashboards in Kibana provide a powerful way to visualize and monitor your data in a single, consolidated view. You can create various visualizations and arrange them on a dashboard to gain comprehensive insights at a glance.
+
 1. **Navigate to Dashboards** under the Analytics tab.
-2. **Create a new dashboard** and start creating visualizations.
+2. **Create a new dashboard** and start adding visualizations to it.
