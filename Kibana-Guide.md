@@ -1,6 +1,6 @@
 
 # Introduction
-This guide provides a quick start to Kibana, a robust visualization and exploration tool designed for analyzing log data stored in Elasticsearch. This guide does *not* cover how to ingest data into Elasticseach.
+This guide provides a quick start to Kibana, a robust visualization and exploration tool designed for analyzing log data stored in Elasticsearch. This guide does **not** cover how to ingest data into Elasticseach.
 
 ## Accessing Kibana
 1. **Open Kibana**: Visit your Kibana instance (default: [http://localhost:5601](http://localhost:5601])).
