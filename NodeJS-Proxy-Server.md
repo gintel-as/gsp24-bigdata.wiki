@@ -297,7 +297,7 @@ function extractServedUser(logMessage) {
   return match ? match[1] : null;
 }
 ```
-### Function to create the call index to push the calls to the elastic stack
+Function to create the call index to push the calls to the elastic stack
 
 ```js
 async function checkAndCreateIndex(indexName) {
@@ -338,7 +338,7 @@ async function checkAndCreateIndex(indexName) {
 }
 ```
 
-### When checking whether a call is successful it attempts to draw a line of successful sessions from start to finish. To do this it checks each individual sessions for eventAnswers. If it receives this it then starts at the root node and looks for children, to see if it has a successful child. If so it will traverse recursively until it reaches a deadend.
+When checking whether a call is successful it attempts to draw a line of successful sessions from start to finish. To do this it checks each individual sessions for eventAnswers. If it receives this it then starts at the root node and looks for children, to see if it has a successful child. If so it will traverse recursively until it reaches a deadend.
 
 ```js
 async function checkSessionSuccess(sessionId) {
