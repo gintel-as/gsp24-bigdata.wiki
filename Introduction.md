@@ -1,6 +1,9 @@
 # Project Structure
 The project is divided into 2 parts, the ELK stack and the Web App.
 
+![dfd](https://github.com/user-attachments/assets/c106d2e7-1526-4c8a-b967-1ecf382568c1)
+
+
 ### ELK
 
 The ELK stack consists of Logstash, Elasticsearch, and Kibana.
