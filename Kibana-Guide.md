@@ -13,7 +13,9 @@ You can view your indexes in the Management/Data/Index-Management tab:
 
 ![Index Created](https://github.com/user-attachments/assets/8caecc7e-e1f1-49fe-b653-70169d8e35b2)
 
-## Creating a Data View
+## Data Views
+Data Views allows Kibana to understand how to interpret your data, particularly in relation to time-based indexing and querying. Follow these steps to create and configure a data view:
+
 1. **Navigate to Data Views** in the Management/Kibana tab.
 2. **Create a New Data View**.
 3. **Select a parsed timestamp as the Timestamp field**.
