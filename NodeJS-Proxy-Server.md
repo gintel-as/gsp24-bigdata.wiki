@@ -22,9 +22,7 @@ const path = require('path');
 The Express app is initialized and configured to run on port 3000. The Elasticsearch client is configured to connect to an Elasticsearch node with authentication and SSL/TLS settings.
 
 ```js
-const app = express();
-const port = 3000;
-
+// Initialize the Elasticsearch client with authentication and SSL/TLS settings
 const client = new Client({
   node: 'https://es01:9200',
   auth: {
@@ -39,9 +37,9 @@ const client = new Client({
 ```
 
 #### Middleware
-The server uses CORS to handle cross-origin requests and the JSON middleware to parse JSON request bodies.
 
 ```js
+// Middleware setup: CORS for handling cross-origin requests and JSON parsing for request bodies
 app.use(cors());
 app.use(express.json());
 ```
@@ -52,6 +50,7 @@ app.use(express.json());
 This endpoint handles search requests to Elasticsearch. It accepts a POST request with the index, field, and query parameters and returns the search results.
 
 ```js
+// Endpoint to handle search requests
 app.post('/search', async (req, res) => {
   const { index, field, query } = req.body;
   try {
@@ -62,17 +61,18 @@ app.post('/search', async (req, res) => {
       },
       size: 10000
     });
-    res.json(result.hits.hits);
+    res.json(result.hits.hits); // Respond with the search results
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: error.message }); // Handle any errors
   }
 });
 ```
 
-#### Correlation IDs Endpoint
-This endpoint retrieves correlation IDs from Elasticsearch based on a session ID. It first searches for a specific log message and then fetches related incoming call events.
+#### Past retriggers IDs Endpoint
+This endpoint retrieves past retriggers IDs from Elasticsearch based on a session ID. It first searches for a specific log message and then fetches related incoming call events.
 
 ```js
+// Endpoint to retrieve past retriggers IDs based on a session ID
 app.get('/correlation-ids/:sessionID', async (req, res) => {
   const { sessionID } = req.params;
   try {
@@ -122,13 +122,13 @@ app.get('/correlation-ids/:sessionID', async (req, res) => {
         };
       });
 
-      res.json(incomingEvents);
+      res.json(incomingEvents); // Respond with the incoming events
     } catch (error) {
-      res.status(500).json({ error: error.message });
+      res.status(500).json({ error: error.message }); // Handle any errors
     }
 
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: error.message }); // Handle any errors
   }
 });
 ```
@@ -137,6 +137,7 @@ app.get('/correlation-ids/:sessionID', async (req, res) => {
 This endpoint handles the creation of a call list based on specific log messages. It extracts relevant information and builds a list of calls with their sessions and success statuses.
 
 ```js
+// Endpoint to create/update call lists
 app.get('/calls/create', async (req, res) => {
   await checkAndCreateIndex("call-list");
 
@@ -272,26 +273,31 @@ app.get('/calls/create', async (req, res) => {
 These functions are used to extract information from log messages and to check the success status of sessions.
 
 ```js
+// Utility function to extract the first gtSessionId from a log message
 function extractFirstGtSessionId(logMessage) {
   const match = logMessage.match(/gtSessionId='([^,']+)[,']/);
   return match ? match[1] : null;
 }
 
+// Utility function to extract the retriggeredFromSessionId from a log message
 function extractRetriggeredFromSessionId(logMessage) {
   const match = logMessage.match(/retriggeredFromSessionId=(\d+)/);
   return match ? match[1] : null;
 }
 
+// Utility function to extract retriggered session IDs from a log message
 function extractRetriggeredFromSessionIds(logMessage) {
   const match = logMessage.match(/gtSessionId='([^']+)'/);
   return match ? match[1].split(',').filter(id => id && id !== 'null' && id !== '-1') : [];
 }
 
+// Utility function to extract the service key from a log message
 function extractServiceKey(logMessage) {
   const match = logMessage.match(/serviceKey='([^']+)'/);
   return match ? match[1] : null;
 }
 
+// Utility function to extract the served user from a log message
 function extractServedUser(logMessage) {
   const match = logMessage.match(/servedUser='([^']+)'/);
   return match ? match[1] : null;
@@ -300,6 +306,7 @@ function extractServedUser(logMessage) {
 Function to create the call index to push the calls to the elastic stack
 
 ```js
+// Utility function to check if an index exists in Elasticsearch and create it if it doesn't
 async function checkAndCreateIndex(indexName) {
   try {
     const { body: indexExists } = await client.indices.exists({ index: indexName });
@@ -341,6 +348,7 @@ async function checkAndCreateIndex(indexName) {
 When checking whether a call is successful it attempts to draw a line of successful sessions from start to finish. To do this it checks each individual sessions for eventAnswers. If it receives this it then starts at the root node and looks for children, to see if it has a successful child. If so it will traverse recursively until it reaches a deadend.
 
 ```js
+// Utility function to check if a session was successful
 async function checkSessionSuccess(sessionId) {
   try {
     const result = await client.search({
@@ -368,11 +376,13 @@ async function checkSessionSuccess(sessionId) {
   }
 }
 
+// Utility function to determine the success of a call
 async function determineCallSuccess(call, sessions) {
   const rootId = call.sessionIDs[0];
   return checkNodeSuccess(rootId, sessions);
 }
 
+// Utility function to check the success of a node in the session tree
 async function checkNodeSuccess(nodeId, sessions) {
   const session = sessions.get(nodeId);
   if (!session.success) {
