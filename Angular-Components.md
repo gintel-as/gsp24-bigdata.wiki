@@ -19,11 +19,7 @@ This component displays all the Kibana dashboards. It consists of the dropdown c
 Log Merge is responsible for visualization and pagination. It takes the filtered results from the search bar component and displays them in the log viewer. At the top of the page, there is a dropdown menu to change rows per page, and at the bottom, you can navigate between pages. To edit the rows per page options, modify the `pageSizeOptions` array.
 
 ## Plot Sections (Rename Suggested)
-Plot Sections consist of the containers shown on the home page and use the plot method service and routes for routing. To add a new container on the home page, follow these steps:
-
-1. Edit `routeConfig` in `routes.ts`.
-2. Update `plotSectionList` in `plot-method.service.ts`.
-3. Add a new section in the HTML with an incremented ID.
+Plot Sections consist of the containers shown on the home page and use the plot method service and routes for routing.
 
 ### Steps to Add a New Element:
 - Add a new element to `routeConfig`: 
