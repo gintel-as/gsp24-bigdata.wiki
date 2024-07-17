@@ -1,4 +1,3 @@
-# Project Structure
 
 System Architecture Diagram:
 
