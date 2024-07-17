@@ -5,7 +5,7 @@ System Architecture Diagram:
 
 
 
-The project directory is divided into 2 parts, the ELK stack and the Web App.
+The project is divided into 3 parts, the ELK stack, the Web App and a Proxy Server.
 
 ### ELK
 
@@ -25,4 +25,4 @@ The ELK stack consists of Logstash, Elasticsearch, and Kibana.
 
 ### Proxy Server
 
-A server to query the elk-stack
+A NodeJS server to query the elk-stack.
