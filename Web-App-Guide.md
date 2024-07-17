@@ -8,7 +8,7 @@ Our web application integrates several powerful tools for data visualization and
 
 All components are connected to the ELK stack through a JavaScript server, ensuring efficient data collection, processing, and display. 
 
-### Kibana Dashboard
+## Kibana Dashboard
 
 The Kibana Dashboard page provides a convenient way to view and interact with predefined Kibana dashboards. This feature enables you to leverage Kibana's data visualization tools to gain insights from your data without interacting with Kibana yourself.
 
@@ -21,7 +21,7 @@ The Kibana Dashboard page provides a convenient way to view and interact with pr
 
 By integrating Kibana dashboards into your application, you can seamlessly visualize and analyze your data without needing to leave the app. 
 
-### Logs
+## Logs
 
 The Log Viewer is a tool that enables you to look at logs from different sources simultaneously, sorted by timestamps. This view makes it easier to monitor, troubleshoot, and analyze your system's performance.
 
