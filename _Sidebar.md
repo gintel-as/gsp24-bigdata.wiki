@@ -11,7 +11,6 @@
 - [Implementation Details](./Implementation-Details)
   - [Logstash Pipelines](./Logstash-Pipelines)
   - [NodeJS Proxy Server Implementation](./NodeJS-Proxy-Server-Implementation)
-  - [Angular Components](./Angular-Components)
 - [Screenshots and Code Snippets](./Screenshots-and-Code-Snippets)
   - [Logstash Configurations](./Logstash-Configurations)
   - [NodeJS Code](./NodeJS-Code)
