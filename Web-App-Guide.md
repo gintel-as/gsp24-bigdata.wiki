@@ -34,7 +34,7 @@ The Log Viewer is a tool that enables you to look at logs from different sources
 - **Query and Filter**: You can query a session ID and filter the results by log level and source. This allows you to narrow down the logs to those that are most relevant to your current investigation or monitoring needs.
 - **Remove Fluff**: The Log Viewer includes a "Remove Fluff" feature, which eliminates predefined lines that are considered unnecessary. 
 - **Include Correlation Logs**: By checking the "Include Correlation Logs" option, the system will search through the data and include all session IDs that correlate with the queried session ID. This provides a more comprehensive view of related logs, giving you better insights into the sequence and interrelation of events.
-- ** Select CDR/EDR Fields**: "Allows you to configure what parts of the CDR/EDR log message that will be shown.
+- **Select CDR/EDR Fields**: "Allows you to configure what parts of the CDR/EDR log message that will be shown.
 - **Add Search Term**: The "Add Search Term" feature allows you to search for specific keywords or phrases within the log messages. This makes it easier to find particular entries and understand the context of the logs.
 - **Intuitive Display**: The Log Viewer showcases the data in an intuitive format, displaying the timestamp, log type, log level, session ID, and the log message.
 - **Chronological Order**: All logs are sorted by timestamp, ensuring that you can follow the chronological sequence of events and understand the progression of activities within your system.
