@@ -1,6 +1,3 @@
-
-# Elastic Stack
-
 ## Overview
 The Elastic Stack, also known as ELK Stack, consists of Elasticsearch, Logstash, and Kibana. It is used for searching, analyzing, and visualizing log data in real time.
 
