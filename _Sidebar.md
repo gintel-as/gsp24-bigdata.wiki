@@ -3,7 +3,7 @@
 ### Table of Contents
 
 - [Home](./Home)
-- [Introduction](./Introduction)
+- [Project Structure](./Project-Structure)
 - [System Components](./System-Components)
   - [Elastic Stack](./Elastic-Stack)
   - [NodeJS Proxy Server](./NodeJS-Proxy-Server)
