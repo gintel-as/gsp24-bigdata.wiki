@@ -25,6 +25,8 @@ By integrating Kibana dashboards into your application, you can seamlessly visua
 
 The Log Viewer is a tool that enables you to look at logs from different sources simultaneously, sorted by timestamps. This view makes it easier to monitor, troubleshoot, and analyze your system's performance.
 
+![image](https://github.com/user-attachments/assets/094f5f4d-53a3-4153-a4a8-b748dd8b7062)
+
 - **Accessing the Log Viewer**: To use the Log Viewer, navigate to the logs page in the application. This dedicated page provides all the tools you need to work with your logs efficiently.
 - **Query and Filter**: You can query a session ID and filter the results by log level and source. This allows you to narrow down the logs to those that are most relevant to your current investigation or monitoring needs.
 - **Remove Fluff**: The Log Viewer includes a "Remove Fluff" feature, which eliminates predefined lines that are considered unnecessary. 
@@ -33,6 +35,8 @@ The Log Viewer is a tool that enables you to look at logs from different sources
 - **Add Search Term**: The "Add Search Term" feature allows you to search for specific keywords or phrases within the log messages. This makes it easier to find particular entries and understand the context of the logs.
 - **Intuitive Display**: The Log Viewer showcases the data in an intuitive format, displaying the timestamp, log type, log level, session ID, and the log message.
 - **Chronological Order**: All logs are sorted by timestamp, ensuring that you can follow the chronological sequence of events and understand the progression of activities within your system.
+
+![image](https://github.com/user-attachments/assets/af2e5585-9bb0-4687-8467-4258795ce42e)
 
 
 ## Call List
