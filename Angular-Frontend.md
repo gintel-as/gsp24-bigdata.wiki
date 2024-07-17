@@ -6,7 +6,7 @@ The Call List collects call data from `server.js` over the local port 3000 and v
 ## CDR Dropdown
 The CDR Dropdown component accepts a label and an array of fields. These inputs are used to create a dropdown menu that toggles CDR fields. When a field is toggled on, it will be displayed in the log message within a log viewer row. The component outputs the selected fields to the searchbar component.
 
-## Dropdown (Rename Suggested)
+## Dropdown
 This component is a dropdown menu for the Kibana dashboard visualization, used within the Kibana component. To add or remove visualized dashboards, edit `dropdownItems` in this component. The menu will automatically update with the new URL.
 
 ## Home
@@ -26,7 +26,7 @@ Log Level Filters consist of a dropdown menu for each log type, allowing you to 
 ## Log Merge
 Log Merge is responsible for visualization and pagination. It takes the filtered results from the search bar component and displays them in the log viewer. At the top of the page, there is a dropdown menu to change rows per page, and at the bottom, you can navigate between pages. To edit the rows per page options, modify the `pageSizeOptions` array.
 
-## Plot Sections (Rename Suggested)
+## Plot Sections
 Plot Sections consist of the containers shown on the home page and use the plot method service and routes for routing.
 
 ### Steps to Add a New Element:
