@@ -1,5 +1,8 @@
 Our web application integrates several powerful tools for data visualization and management, featuring three main components:
 
+![image](https://github.com/user-attachments/assets/64c29ade-9bde-4bab-aa51-b3cfbed3854d)
+
+
 1. **Kibana Dashboard Integration**: Use Kibana's visualization capabilities to analyze your data with interactive charts and graphs.
 
 2. **Log Viewer**: View logs from different sources all in one place, making it easy to monitor and troubleshoot.
