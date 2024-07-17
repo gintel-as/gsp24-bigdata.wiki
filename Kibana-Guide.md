@@ -9,14 +9,14 @@ This guide provides a quick start to Kibana, a robust visualization and explorat
 ## Indexes
 Indexes in Elasticsearch and Kibana are similar to tables in a relational database. They store and organize your data, allowing you to perform searches, aggregations, and visualizations efficiently. Each index is identified by a unique name and can contain multiple documents (similar to rows in a table), with each document being a JSON object. Each Logstash pipeline creates its own index when ingesting data.
 
-You can view your indexes in the Management/Data/Index-Management tab:
+You can view your indexes in the `Management/Data/Index-Management` tab:
 
 ![Index Created](https://github.com/user-attachments/assets/8caecc7e-e1f1-49fe-b653-70169d8e35b2)
 
 ## Data Views
 Data Views allows Kibana to understand how to interpret your data, particularly in relation to time-based indexing and querying. Follow these steps to create and configure a data view:
 
-1. **Navigate to Data Views** in the Management/Kibana tab.
+1. **Navigate to Data Views** in the `Management/Kibana` tab.
 2. **Create a New Data View**.
 3. **Select a parsed timestamp as the Timestamp field**.
 4. **Save the Data View to Kibana**.
@@ -25,7 +25,7 @@ Data Views allows Kibana to understand how to interpret your data, particularly 
 
 Analytics in Kibana allows you to explore, search, and analyze your data in an interactive and intuitive way. Use the Discover feature to delve into your logs, applying various filters and queries to uncover insights.
 
-1. **Navigate to Discover** under the Analytics tab.
+1. **Navigate to Discover** under the `Analytics` tab.
 2. **Search, filter, and analyze your logs** using the available tools and options.
 
 ## Dashboards
