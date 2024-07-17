@@ -7,7 +7,7 @@ Our web application integrates several powerful tools for data visualization and
 
 2. **Log Viewer**: View logs from different sources all in one place, making it easy to monitor and troubleshoot.
 
-3. **Calls List**: Each session is isolated into its own call, with a detailed session tree to help you track and diagnose issues.
+3. **Call List**: Each session is isolated into its own call, with a detailed session tree to help you track and diagnose issues.
 
 All components are connected to the ELK stack through a JavaScript server, ensuring efficient data collection, processing, and display. 
 
