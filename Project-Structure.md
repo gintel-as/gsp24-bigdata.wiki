@@ -22,3 +22,7 @@ The ELK stack consists of Logstash, Elasticsearch, and Kibana.
 - **Kibana**: A page showcasing how to embed Kibana within a web application.
  - **Logs**: This page allows users to search for a session ID and view, as well as filter, all log entries across different log types that include the specified session ID.
  - **Call List**: This page generates a list of calls and their corresponding session tree.
+
+### Proxy Server
+
+A server to query the elk-stack
