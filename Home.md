@@ -8,7 +8,7 @@ This lead to a increased shift towards creating a system that could parse calls 
 - [Project Structure](./Project-Structure)
 - [System Components](./System-Components)
   - [Elastic Stack](./Elastic-Stack)
-    - [Logstash Configurations](./Logstash-Configurations)
+    - [Logstash Pipelines](./Logstash-Pipelines)
   - [NodeJS Proxy Server](./NodeJS-Proxy-Server)
   - [Angular Frontend](./Angular-Frontend)
 - [Usage](./Usage)
