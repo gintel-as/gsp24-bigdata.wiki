@@ -245,14 +245,19 @@ services:
   curl -X GET "localhost:9200/_cluster/health?pretty"
   ```
 
-- **View Logstash Configuration**:
+- **Start the service**:
   ```sh
-  cat /etc/logstash/conf.d/logstash.conf
+  docker-compose up
   ```
 
 - **Restart Kibana**:
   ```sh
-  sudo service kibana restart
+  docker-compose restart
+  ```
+
+- **Remove volumes (clean the system)**:
+  ```sh
+  docker-compose down -v
   ```
 
 For more detailed documentation, visit the official [Elastic Stack Documentation](https://www.elastic.co/guide/index.html).
