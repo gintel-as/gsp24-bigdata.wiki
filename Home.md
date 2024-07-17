@@ -5,7 +5,7 @@ This lead to a increased shift towards creating a system that could parse calls 
 
 ## Table of Contents
 
-- [Introduction](./Introduction)
+- [Project Structure](./Project-Structure)
 - [System Components](./System-Components)
   - [Elastic Stack](./Elastic-Stack)
   - [NodeJS Proxy Server](./NodeJS-Proxy-Server)
