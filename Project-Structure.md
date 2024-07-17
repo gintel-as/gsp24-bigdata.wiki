@@ -25,4 +25,4 @@ The [ELK Stack](./Elastic-Stack) consists of Logstash, Elasticsearch, and Kibana
 
 ### Proxy Server
 
-A NodeJS Prozy server [] that acts as an intermediary to facilitate communication between the web application and the ELK Stack. This server handles API requests from the Angular web app, processes these requests, and queries Elasticsearch for the necessary log data. By using a proxy server, we can manage and secure interactions with the ELK Stack more effectively, ensuring that data retrieval is efficient and that the system remains scalable and maintainable.
+A [NodeJS Proxy Server](./NodeJS-Proxy-Server) that acts as an intermediary to facilitate communication between the web application and the ELK Stack. This server handles API requests from the Angular web app, processes these requests, and queries Elasticsearch for the necessary log data. By using a proxy server, we can manage and secure interactions with the ELK Stack more effectively, ensuring that data retrieval is efficient and that the system remains scalable and maintainable.
