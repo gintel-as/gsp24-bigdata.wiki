@@ -34,3 +34,5 @@ Dashboards in Kibana provide a powerful way to visualize and monitor your data i
 
 1. **Navigate to Dashboards** under the Analytics tab.
 2. **Create a new dashboard** and start adding visualizations to it.
+
+## Other
