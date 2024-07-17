@@ -1,5 +1,3 @@
-# Proxy Server
-
 ## Overview
 This proxy server is built using Node.js and Express. It acts as a middleman between the frontend and the Elasticsearch backend, handling search requests and performing custom operations on the Elasticsearch data.
 
