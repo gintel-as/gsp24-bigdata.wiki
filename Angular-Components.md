@@ -15,6 +15,12 @@ This component displays all the Kibana dashboards. It consists of the dropdown c
 
 ## Log Level Filters
 
+Log Level Filters consist of a dropdown menu for each log type, allowing you to individually decide which log levels will be shown. To add a new log type, follow these steps:
+
+1. **Add a new input** `selectedLogTypeLogLevels` in the `LogLevelFiltersComponent` class.
+2. **Copy one of the existing dropdown menus** in the HTML, change the old `selectedLogLevels` to the new one, and edit the text inside `<mat-select-trigger>`.
+
+
 ## Log Merge
 Log Merge is responsible for visualization and pagination. It takes the filtered results from the search bar component and displays them in the log viewer. At the top of the page, there is a dropdown menu to change rows per page, and at the bottom, you can navigate between pages. To edit the rows per page options, modify the `pageSizeOptions` array.
 
