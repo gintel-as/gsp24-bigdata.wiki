@@ -35,4 +35,6 @@ Dashboards in Kibana provide a powerful way to visualize and monitor your data i
 1. **Navigate to Dashboards** under the Analytics tab.
 2. **Create a new dashboard** and start adding visualizations to it.
 
-## Other
+## Machine Learning
+
+Kibana's machine learning capabilities provide advanced analytical tools for your data, including outlier detection, regression, and classification. Kibana also support integration with large language models (LLMs), enhancing your data analysis potential. Machine learning tools are part of the paid version of Kibana, but you can explore them with a 30-day free trial.
