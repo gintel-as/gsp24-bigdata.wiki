@@ -40,3 +40,12 @@ The Log Viewer is a tool that enables you to look at logs from different sources
 
 
 ## Call List
+
+The Call List page helps you manage and analyze communication sessions by organizing messages into individual calls and providing a clear visualization of each call's flow.
+
+- **Session Separation**: The Call List automatically searches through the session IDs and separates all messages into individual calls. This ensures that each session is isolated for easier examination.
+
+- **Using the Session Tree**: For each call, a session tree is generated to visualize the flow of the call. The session tree provides a clear and organized view of the sequence of events within the call. This makes it easy to track interactions and understand the call's progression.
+
+The Call List page is designed to help you effectively monitor and analyze communication sessions, making it easier to diagnose issues and understand the context of each call.
+
