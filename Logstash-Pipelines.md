@@ -1,5 +1,3 @@
-# Logstash Pipelines
-
 Logstash supports multiple pipelines running independently. This is important when taking in multiple data sources simultaneously. Consult [logstash documentation here](https://www.elastic.co/guide/en/logstash/current/index.html) for a more in-depth explanation.
 
 ## Pipeline format
