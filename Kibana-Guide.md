@@ -32,7 +32,7 @@ Analytics in Kibana allows you to explore, search, and analyze your data in an i
 
 Dashboards in Kibana provide a powerful way to visualize and monitor your data in a single, consolidated view. You can create various visualizations and arrange them on a dashboard to gain comprehensive insights at a glance.
 
-1. **Navigate to Dashboards** under the Analytics tab.
+1. **Navigate to Dashboards** under the `Analytics` tab.
 2. **Create a new dashboard** and start adding visualizations to it.
 
 ## Machine Learning
