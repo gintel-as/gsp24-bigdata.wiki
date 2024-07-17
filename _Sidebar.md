@@ -11,6 +11,4 @@
   - [Angular Frontend](./Angular-Frontend)
 - [Usage](./Usage)
   - [Kibana Guide](./Kibana-Guide)
-  - [Web App Guide](./Web-App-Guide)
 - [Project Recap and Future Steps](./Project-Recap-and-Future-Steps)
-- [Appendices](./Appendices)
