@@ -229,7 +229,7 @@ services:
 
 ## How to Use This Setup
 1. **Start Elasticsearch**: Ensure Elasticsearch is running and properly configured.
-2. **Configure Logstash**: Use the provided pipeline configuration to set up Logstash.
+2. **Configure Logstash**: Use the provided [pipeline configuration](./Pipeline-Configuration) to set up Logstash.
 3. **Launch Kibana**: Start Kibana and configure it to connect to your Elasticsearch instance.
 4. **Create Visualizations**: Use Kibana to create visualizations and dashboards based on your log data.
 
