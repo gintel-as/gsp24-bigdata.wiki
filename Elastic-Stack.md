@@ -226,18 +226,14 @@ services:
 
 
 
-
 ## How to Use This Setup
-1. **Start Elasticsearch**: Ensure Elasticsearch is running and properly configured.
-2. **Configure Logstash**: Use the provided [pipeline configuration](./Logstash-Pipelines) to set up Logstash.
-3. **Launch Kibana**: Start Kibana and configure it to connect to your Elasticsearch instance.
-4. **Create Visualizations**: Use Kibana to create visualizations and dashboards based on your log data.
+1. **Configure Logstash**: Use the provided [pipeline configuration guide](./Logstash-Pipelines) to set up Logstash.
+2. Follow the rest of the setup guide located in [README](https://github.com/gintel-as/gsp24-bigdata).
+3. **Visit Kibana**: Follow our [Kibana Guide](./Kibana-Guide) for a quick introduction to Kibana.
 
 ## Troubleshooting
 ### Common Issues
-- **Elasticsearch Not Starting**: Check the logs in `/var/log/elasticsearch` for errors.
 - **Logstash Not Processing Logs**: Ensure the input path is correct and the log files have the appropriate permissions.
-- **Kibana Not Connecting**: Verify the Kibana configuration file (`kibana.yml`) has the correct Elasticsearch URL.
 
 ### Useful Commands
 - **Check Elasticsearch Cluster Health**:
