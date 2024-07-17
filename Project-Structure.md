@@ -9,7 +9,7 @@ The project is divided into 3 parts, the ELK stack, the Web App and a Proxy Serv
 
 ### ELK
 
-The [ELK](./Elastic-Stack) consists of Logstash, Elasticsearch, and Kibana.
+The [ELK](./Elastic-Stack) stack consists of Logstash, Elasticsearch, and Kibana.
 
 - **Logstash**: Processes and transforms log data from various sources before sending it to Elasticsearch.
 - **Elasticsearch**: Stores and indexes log data for fast search and retrieval.
