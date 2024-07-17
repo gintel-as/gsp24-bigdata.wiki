@@ -17,7 +17,7 @@ The [ELK Stack](./Elastic-Stack) consists of Logstash, Elasticsearch, and Kibana
 
 
  ### Web App
- The [Web App](./web-app) is an Angular web application that is connected to the Elasticsearch engine through a NodeJS server.
+ The [Web App](./angular-frontend) is an Angular web application that is connected to the Elasticsearch engine through a NodeJS server.
  It has 3 pages:
 - **Kibana**: A page showcasing how to embed Kibana within a web application.
  - **Logs**: This page allows users to search for a session ID and view, as well as filter, all log entries across different log types that include the specified session ID.
