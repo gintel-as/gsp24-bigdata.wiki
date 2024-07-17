@@ -1,5 +1,3 @@
-# Project Recap and Future Steps
-
 ## Current State of the Project
 
 The project currently consists of three main components: an Elastic Stack, a Node.js server, and an Angular frontend. Here is a detailed overview of the current state:
