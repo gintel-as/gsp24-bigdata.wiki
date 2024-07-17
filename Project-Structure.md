@@ -5,7 +5,7 @@ System Architecture Diagram:
 
 
 
-The project is divided into 2 parts, the ELK stack and the Web App.
+The project directory is divided into 2 parts, the ELK stack and the Web App.
 
 ### ELK
 
