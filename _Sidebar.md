@@ -12,4 +12,5 @@
 - [Usage](./Usage)
   - [Kibana Guide](./Kibana-Guide)
   - [Web App Guide](./Web-App-Guide)
+- [A little bit on loki & grafana](./Loki-Grafana)
 - [Project Recap and Future Steps](./Project-Recap-and-Future-Steps)
