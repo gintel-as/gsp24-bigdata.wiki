@@ -14,4 +14,5 @@ This lead to a increased shift towards creating a system that could parse calls 
 - [Usage](./Usage)
   - [Kibana Guide](./Kibana-Guide)
   - [Web App Guide](./Web-App-Guide)
+- [A little bit on Loki & Grafana](./Loki-Grafana)
 - [Project Recap and Future Steps](./Project-Recap-and-Future-Steps)
